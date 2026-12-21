@@ -1138,7 +1138,7 @@ class _$AttachmentSerializer implements StructuredSerializer<Attachment> {
       'deletedAt',
       serializers.serialize(object.deletedAt, specifiedType: const FullType(int)),
       'extendedData',
-      serializers.serialize(object.extendedData, specifiedType: const FullType(Attachment_ExtendedData)),
+      serializers.serialize(object.extendedData, specifiedType: const FullType(JsonObject)),
     ];
 
     return result;
@@ -1181,8 +1181,8 @@ class _$AttachmentSerializer implements StructuredSerializer<Attachment> {
           result.deletedAt = serializers.deserialize(value, specifiedType: const FullType(int))! as int;
           break;
         case 'extendedData':
-          result.extendedData = serializers.deserialize(value, specifiedType: const FullType(Attachment_ExtendedData))!
-              as Attachment_ExtendedData;
+          result.extendedData =
+              serializers.deserialize(value, specifiedType: const FullType(JsonObject))! as JsonObject;
           break;
       }
     }
@@ -2398,7 +2398,7 @@ class _$BoardSerializer implements StructuredSerializer<Board> {
       'lastModified',
       serializers.serialize(object.lastModified, specifiedType: const FullType(int)),
       'settings',
-      serializers.serialize(object.settings, specifiedType: const FullType(Board_Settings)),
+      serializers.serialize(object.settings, specifiedType: const FullType(JsonObject)),
       'ETag',
       serializers.serialize(object.eTag, specifiedType: const FullType(String)),
     ];
@@ -2499,8 +2499,7 @@ class _$BoardSerializer implements StructuredSerializer<Board> {
           result.externalId = serializers.deserialize(value, specifiedType: const FullType(int)) as int?;
           break;
         case 'settings':
-          result.settings =
-              serializers.deserialize(value, specifiedType: const FullType(Board_Settings))! as Board_Settings;
+          result.settings = serializers.deserialize(value, specifiedType: const FullType(JsonObject))! as JsonObject;
           break;
         case 'ETag':
           result.eTag = serializers.deserialize(value, specifiedType: const FullType(String))! as String;
@@ -6077,7 +6076,7 @@ class _$SearchResult_RelatedBoardSerializer implements StructuredSerializer<Sear
       'lastModified',
       serializers.serialize(object.lastModified, specifiedType: const FullType(int)),
       'settings',
-      serializers.serialize(object.settings, specifiedType: const FullType(Board_Settings)),
+      serializers.serialize(object.settings, specifiedType: const FullType(JsonObject)),
       'ETag',
       serializers.serialize(object.eTag, specifiedType: const FullType(String)),
     ];
@@ -6178,8 +6177,7 @@ class _$SearchResult_RelatedBoardSerializer implements StructuredSerializer<Sear
           result.externalId = serializers.deserialize(value, specifiedType: const FullType(int)) as int?;
           break;
         case 'settings':
-          result.settings =
-              serializers.deserialize(value, specifiedType: const FullType(Board_Settings))! as Board_Settings;
+          result.settings = serializers.deserialize(value, specifiedType: const FullType(JsonObject))! as JsonObject;
           break;
         case 'ETag':
           result.eTag = serializers.deserialize(value, specifiedType: const FullType(String))! as String;
@@ -8093,8 +8091,8 @@ abstract mixin class $AttachmentInterfaceBuilder {
   int? get deletedAt;
   set deletedAt(int? deletedAt);
 
-  Attachment_ExtendedData? get extendedData;
-  set extendedData(Attachment_ExtendedData? extendedData);
+  JsonObject? get extendedData;
+  set extendedData(JsonObject? extendedData);
 }
 
 class _$Attachment extends Attachment {
@@ -8115,7 +8113,7 @@ class _$Attachment extends Attachment {
   @override
   final int deletedAt;
   @override
-  final Attachment_ExtendedData extendedData;
+  final JsonObject extendedData;
 
   factory _$Attachment([void Function(AttachmentBuilder)? updates]) => (AttachmentBuilder()..update(updates))._build();
 
@@ -8149,7 +8147,7 @@ class _$Attachment extends Attachment {
         createdAt == other.createdAt &&
         createdBy == _$dynamicOther.createdBy &&
         deletedAt == other.deletedAt &&
-        extendedData == _$dynamicOther.extendedData;
+        extendedData == other.extendedData;
   }
 
   @override
@@ -8219,9 +8217,9 @@ class AttachmentBuilder implements Builder<Attachment, AttachmentBuilder>, $Atta
   int? get deletedAt => _$this._deletedAt;
   set deletedAt(covariant int? deletedAt) => _$this._deletedAt = deletedAt;
 
-  Attachment_ExtendedData? _extendedData;
-  Attachment_ExtendedData? get extendedData => _$this._extendedData;
-  set extendedData(covariant Attachment_ExtendedData? extendedData) => _$this._extendedData = extendedData;
+  JsonObject? _extendedData;
+  JsonObject? get extendedData => _$this._extendedData;
+  set extendedData(covariant JsonObject? extendedData) => _$this._extendedData = extendedData;
 
   AttachmentBuilder() {
     Attachment._defaults(this);
@@ -11165,8 +11163,8 @@ abstract mixin class $BoardInterfaceBuilder {
   int? get externalId;
   set externalId(int? externalId);
 
-  Board_Settings? get settings;
-  set settings(Board_Settings? settings);
+  JsonObject? get settings;
+  set settings(JsonObject? settings);
 
   String? get eTag;
   set eTag(String? eTag);
@@ -11208,7 +11206,7 @@ class _$Board extends Board {
   @override
   final int? externalId;
   @override
-  final Board_Settings settings;
+  final JsonObject settings;
   @override
   final String eTag;
 
@@ -11263,7 +11261,7 @@ class _$Board extends Board {
         lastModified == other.lastModified &&
         shareToken == other.shareToken &&
         externalId == other.externalId &&
-        settings == _$dynamicOther.settings &&
+        settings == other.settings &&
         eTag == other.eTag;
   }
 
@@ -11390,9 +11388,9 @@ class BoardBuilder implements Builder<Board, BoardBuilder>, $BoardInterfaceBuild
   int? get externalId => _$this._externalId;
   set externalId(covariant int? externalId) => _$this._externalId = externalId;
 
-  Board_Settings? _settings;
-  Board_Settings? get settings => _$this._settings;
-  set settings(covariant Board_Settings? settings) => _$this._settings = settings;
+  JsonObject? _settings;
+  JsonObject? get settings => _$this._settings;
+  set settings(covariant JsonObject? settings) => _$this._settings = settings;
 
   String? _eTag;
   String? get eTag => _$this._eTag;
@@ -19945,8 +19943,8 @@ abstract mixin class $SearchResult_RelatedBoardInterfaceBuilder implements $Boar
   int? get externalId;
   set externalId(covariant int? externalId);
 
-  Board_Settings? get settings;
-  set settings(covariant Board_Settings? settings);
+  JsonObject? get settings;
+  set settings(covariant JsonObject? settings);
 
   String? get eTag;
   set eTag(covariant String? eTag);
@@ -19988,7 +19986,7 @@ class _$SearchResult_RelatedBoard extends SearchResult_RelatedBoard {
   @override
   final int? externalId;
   @override
-  final Board_Settings settings;
+  final JsonObject settings;
   @override
   final String eTag;
 
@@ -20045,7 +20043,7 @@ class _$SearchResult_RelatedBoard extends SearchResult_RelatedBoard {
         lastModified == other.lastModified &&
         shareToken == other.shareToken &&
         externalId == other.externalId &&
-        settings == _$dynamicOther.settings &&
+        settings == other.settings &&
         eTag == other.eTag;
   }
 
@@ -20175,9 +20173,9 @@ class SearchResult_RelatedBoardBuilder
   int? get externalId => _$this._externalId;
   set externalId(covariant int? externalId) => _$this._externalId = externalId;
 
-  Board_Settings? _settings;
-  Board_Settings? get settings => _$this._settings;
-  set settings(covariant Board_Settings? settings) => _$this._settings = settings;
+  JsonObject? _settings;
+  JsonObject? get settings => _$this._settings;
+  set settings(covariant JsonObject? settings) => _$this._settings = settings;
 
   String? _eTag;
   String? get eTag => _$this._eTag;

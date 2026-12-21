@@ -4074,10 +4074,6 @@ abstract class Participant implements $ParticipantInterface, Built<Participant, 
 }
 
 typedef Attachment_CreatedBy = ({Participant? participant, String? string});
-typedef Attachment_ExtendedData = ({
-  BuiltList<Never>? builtListNever,
-  BuiltMap<String, JsonObject>? builtMapStringJsonObject,
-});
 
 @BuiltValue(instantiable: false)
 sealed class $AttachmentInterface {
@@ -4089,7 +4085,7 @@ sealed class $AttachmentInterface {
   int get createdAt;
   Attachment_CreatedBy get createdBy;
   int get deletedAt;
-  Attachment_ExtendedData get extendedData;
+  JsonObject get extendedData;
 
   /// Rebuilds the instance.
   ///
@@ -4104,7 +4100,6 @@ sealed class $AttachmentInterface {
   @BuiltValueHook(finalizeBuilder: true)
   static void _validate($AttachmentInterfaceBuilder b) {
     b.createdBy?.validateAnyOf();
-    b.extendedData?.validateOneOf();
   }
 }
 
@@ -5715,8 +5710,6 @@ abstract class Stack implements $StackInterface, Built<Stack, StackBuilder> {
   }
 }
 
-typedef Board_Settings = ({BuiltList<Never>? builtListNever, BuiltMap<String, JsonObject>? builtMapStringJsonObject});
-
 @BuiltValue(instantiable: false)
 sealed class $BoardInterface {
   int get id;
@@ -5736,7 +5729,7 @@ sealed class $BoardInterface {
   int get lastModified;
   String? get shareToken;
   int? get externalId;
-  Board_Settings get settings;
+  JsonObject get settings;
   @BuiltValueField(wireName: 'ETag')
   String get eTag;
 
@@ -5754,7 +5747,6 @@ sealed class $BoardInterface {
   static void _validate($BoardInterfaceBuilder b) {
     b.owner?.validateAnyOf();
     b.permissions?.validateAnyOf();
-    b.settings?.validateOneOf();
   }
 }
 
@@ -13853,18 +13845,6 @@ extension $Attachment_CreatedByExtension on Attachment_CreatedBy {
   static Attachment_CreatedBy fromJson(Object? json) => $564f33f6aa38a899f42b6d5fa61bfa1aExtension._fromJson(json);
 }
 
-/// Serialization extension for `Attachment_ExtendedData`.
-extension $Attachment_ExtendedDataExtension on Attachment_ExtendedData {
-  /// Serializer for Attachment_ExtendedData.
-  @BuiltValueSerializer(custom: true)
-  static Serializer<Attachment_ExtendedData> get serializer => $7324c86c22d4e1877cdb2210a22c0543Extension._serializer;
-
-  /// Creates a new object from the given [json] data.
-  ///
-  /// Use `toJson` to serialize it back into json.
-  static Attachment_ExtendedData fromJson(Object? json) => $7324c86c22d4e1877cdb2210a22c0543Extension._fromJson(json);
-}
-
 /// Serialization extension for `Board_Owner`.
 extension $Board_OwnerExtension on Board_Owner {
   /// Serializer for Board_Owner.
@@ -13923,18 +13903,6 @@ extension $Card_OwnerExtension on Card_Owner {
   ///
   /// Use `toJson` to serialize it back into json.
   static Card_Owner fromJson(Object? json) => $564f33f6aa38a899f42b6d5fa61bfa1aExtension._fromJson(json);
-}
-
-/// Serialization extension for `Board_Settings`.
-extension $Board_SettingsExtension on Board_Settings {
-  /// Serializer for Board_Settings.
-  @BuiltValueSerializer(custom: true)
-  static Serializer<Board_Settings> get serializer => $7324c86c22d4e1877cdb2210a22c0543Extension._serializer;
-
-  /// Creates a new object from the given [json] data.
-  ///
-  /// Use `toJson` to serialize it back into json.
-  static Board_Settings fromJson(Object? json) => $7324c86c22d4e1877cdb2210a22c0543Extension._fromJson(json);
 }
 
 /// Serialization extension for `CardOcsUpdateRequestApplicationJson_Owner`.
@@ -14050,89 +14018,6 @@ class _$564f33f6aa38a899f42b6d5fa61bfa1aSerializer implements PrimitiveSerialize
       string = serializers.deserialize(data, specifiedType: const FullType(String))! as String;
     } catch (_) {}
     return (participant: participant, string: string);
-  }
-}
-
-typedef _$7324c86c22d4e1877cdb2210a22c0543 = ({
-  BuiltList<Stack>? builtListStack,
-  BuiltMap<String, Stack>? builtMapStringStack,
-});
-
-/// @nodoc
-// ignore: library_private_types_in_public_api
-extension $7324c86c22d4e1877cdb2210a22c0543Extension on _$7324c86c22d4e1877cdb2210a22c0543 {
-  List<dynamic> get _values => [builtListStack, builtMapStringStack];
-
-  List<String> get _names => const ['builtListStack', 'builtMapStringStack'];
-
-  /// {@macro Dynamite.validateOneOf}
-  void validateOneOf() => _i6.validateOneOf(_values, _names);
-
-  /// {@macro Dynamite.validateAnyOf}
-  void validateAnyOf() => _i6.validateAnyOf(_values, _names);
-
-  static Serializer<_$7324c86c22d4e1877cdb2210a22c0543> get _serializer =>
-      const _$7324c86c22d4e1877cdb2210a22c0543Serializer();
-
-  static _$7324c86c22d4e1877cdb2210a22c0543 _fromJson(Object? json) =>
-      _$jsonSerializers.deserializeWith(_serializer, json)!;
-
-  /// Parses this object into a json like map.
-  ///
-  /// Use the fromJson factory to revive it again.
-  Object? toJson() => _$jsonSerializers.serializeWith(_serializer, this);
-}
-
-class _$7324c86c22d4e1877cdb2210a22c0543Serializer implements PrimitiveSerializer<_$7324c86c22d4e1877cdb2210a22c0543> {
-  const _$7324c86c22d4e1877cdb2210a22c0543Serializer();
-
-  @override
-  Iterable<Type> get types => const [_$7324c86c22d4e1877cdb2210a22c0543];
-
-  @override
-  String get wireName => r'_$7324c86c22d4e1877cdb2210a22c0543';
-
-  @override
-  Object serialize(
-    Serializers serializers,
-    _$7324c86c22d4e1877cdb2210a22c0543 object, {
-    FullType specifiedType = FullType.unspecified,
-  }) {
-    dynamic value;
-    value = object.builtListStack;
-    if (value != null) {
-      return serializers.serialize(value, specifiedType: const FullType(BuiltList, [FullType(Stack)]))!;
-    }
-    value = object.builtMapStringStack;
-    if (value != null) {
-      return serializers.serialize(
-        value,
-        specifiedType: const FullType(BuiltMap, [FullType(String), FullType(Stack)]),
-      )!;
-    }
-    // Should not be possible after validation.
-    throw StateError('Tried to serialize without any value.');
-  }
-
-  @override
-  _$7324c86c22d4e1877cdb2210a22c0543 deserialize(
-    Serializers serializers,
-    Object data, {
-    FullType specifiedType = FullType.unspecified,
-  }) {
-    BuiltList<Stack>? builtListStack;
-    try {
-      builtListStack = serializers.deserialize(data, specifiedType: const FullType(BuiltList, [FullType(Stack)]))!
-          as BuiltList<Stack>;
-    } catch (_) {}
-    BuiltMap<String, Stack>? builtMapStringStack;
-    try {
-      builtMapStringStack = serializers.deserialize(
-        data,
-        specifiedType: const FullType(BuiltMap, [FullType(String), FullType(Stack)]),
-      )! as BuiltMap<String, Stack>;
-    } catch (_) {}
-    return (builtListStack: builtListStack, builtMapStringStack: builtMapStringStack);
   }
 }
 
@@ -14362,6 +14247,89 @@ class _$db487255895df453075a6d49642ae6f1Serializer implements PrimitiveSerialize
   }
 }
 
+typedef _$7324c86c22d4e1877cdb2210a22c0543 = ({
+  BuiltList<Stack>? builtListStack,
+  BuiltMap<String, Stack>? builtMapStringStack,
+});
+
+/// @nodoc
+// ignore: library_private_types_in_public_api
+extension $7324c86c22d4e1877cdb2210a22c0543Extension on _$7324c86c22d4e1877cdb2210a22c0543 {
+  List<dynamic> get _values => [builtListStack, builtMapStringStack];
+
+  List<String> get _names => const ['builtListStack', 'builtMapStringStack'];
+
+  /// {@macro Dynamite.validateOneOf}
+  void validateOneOf() => _i6.validateOneOf(_values, _names);
+
+  /// {@macro Dynamite.validateAnyOf}
+  void validateAnyOf() => _i6.validateAnyOf(_values, _names);
+
+  static Serializer<_$7324c86c22d4e1877cdb2210a22c0543> get _serializer =>
+      const _$7324c86c22d4e1877cdb2210a22c0543Serializer();
+
+  static _$7324c86c22d4e1877cdb2210a22c0543 _fromJson(Object? json) =>
+      _$jsonSerializers.deserializeWith(_serializer, json)!;
+
+  /// Parses this object into a json like map.
+  ///
+  /// Use the fromJson factory to revive it again.
+  Object? toJson() => _$jsonSerializers.serializeWith(_serializer, this);
+}
+
+class _$7324c86c22d4e1877cdb2210a22c0543Serializer implements PrimitiveSerializer<_$7324c86c22d4e1877cdb2210a22c0543> {
+  const _$7324c86c22d4e1877cdb2210a22c0543Serializer();
+
+  @override
+  Iterable<Type> get types => const [_$7324c86c22d4e1877cdb2210a22c0543];
+
+  @override
+  String get wireName => r'_$7324c86c22d4e1877cdb2210a22c0543';
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    _$7324c86c22d4e1877cdb2210a22c0543 object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    dynamic value;
+    value = object.builtListStack;
+    if (value != null) {
+      return serializers.serialize(value, specifiedType: const FullType(BuiltList, [FullType(Stack)]))!;
+    }
+    value = object.builtMapStringStack;
+    if (value != null) {
+      return serializers.serialize(
+        value,
+        specifiedType: const FullType(BuiltMap, [FullType(String), FullType(Stack)]),
+      )!;
+    }
+    // Should not be possible after validation.
+    throw StateError('Tried to serialize without any value.');
+  }
+
+  @override
+  _$7324c86c22d4e1877cdb2210a22c0543 deserialize(
+    Serializers serializers,
+    Object data, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    BuiltList<Stack>? builtListStack;
+    try {
+      builtListStack = serializers.deserialize(data, specifiedType: const FullType(BuiltList, [FullType(Stack)]))!
+          as BuiltList<Stack>;
+    } catch (_) {}
+    BuiltMap<String, Stack>? builtMapStringStack;
+    try {
+      builtMapStringStack = serializers.deserialize(
+        data,
+        specifiedType: const FullType(BuiltMap, [FullType(String), FullType(Stack)]),
+      )! as BuiltMap<String, Stack>;
+    } catch (_) {}
+    return (builtListStack: builtListStack, builtMapStringStack: builtMapStringStack);
+  }
+}
+
 // coverage:ignore-start
 /// Serializer for all values in this library.
 ///
@@ -14388,12 +14356,6 @@ final Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(const FullType(Participant), ParticipantBuilder.new)
       ..add(Participant.serializer)
       ..add($564f33f6aa38a899f42b6d5fa61bfa1aExtension._serializer)
-      ..addBuilderFactory(
-        const FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
-        MapBuilder<String, JsonObject>.new,
-      )
-      ..addBuilderFactory(const FullType(BuiltList, [FullType(Never)]), ListBuilder<Never>.new)
-      ..add($7324c86c22d4e1877cdb2210a22c0543Extension._serializer)
       ..addBuilderFactory(const FullType(BuiltList, [FullType(Attachment)]), ListBuilder<Attachment>.new)
       ..add(AttachmentOcsCreateApiVersion.serializer)
       ..addBuilderFactory(
@@ -14475,6 +14437,7 @@ final Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(const FullType(BuiltList, [FullType(Acl)]), ListBuilder<Acl>.new)
       ..addBuilderFactory(const FullType(Permissions), PermissionsBuilder.new)
       ..add(Permissions.serializer)
+      ..addBuilderFactory(const FullType(BuiltList, [FullType(Never)]), ListBuilder<Never>.new)
       ..add($93d0d9cc5993ec97ae088e888f7337e4Extension._serializer)
       ..addBuilderFactory(const FullType(BuiltList, [FullType(Participant)]), ListBuilder<Participant>.new)
       ..addBuilderFactory(const FullType(Stack), StackBuilder.new)
@@ -14484,6 +14447,10 @@ final Serializers _$serializers = (Serializers().toBuilder()
       ..addBuilderFactory(const FullType(Assignment), AssignmentBuilder.new)
       ..add(Assignment.serializer)
       ..addBuilderFactory(const FullType(BuiltList, [FullType(Assignment)]), ListBuilder<Assignment>.new)
+      ..addBuilderFactory(
+        const FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
+        MapBuilder<String, JsonObject>.new,
+      )
       ..addBuilderFactory(
         const FullType(BuiltList, [
           FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
@@ -14964,6 +14931,7 @@ final Serializers _$serializers = (Serializers().toBuilder()
         const FullType(BuiltMap, [FullType(String), FullType(Stack)]),
         MapBuilder<String, Stack>.new,
       )
+      ..add($7324c86c22d4e1877cdb2210a22c0543Extension._serializer)
       ..addBuilderFactory(const FullType(Capabilities), CapabilitiesBuilder.new)
       ..add(Capabilities.serializer)
       ..addBuilderFactory(const FullType(Capabilities_Deck), Capabilities_DeckBuilder.new)
@@ -14983,10 +14951,10 @@ final Serializers _$jsonSerializers = (_$serializers.toBuilder()
         _i8.StandardJsonPlugin(
           typesToLeaveAsList: const {
             _$564f33f6aa38a899f42b6d5fa61bfa1a,
-            _$7324c86c22d4e1877cdb2210a22c0543,
             _$93d0d9cc5993ec97ae088e888f7337e4,
             _$2a42fbe426b4a9fd68eb6cd174d3c0ce,
             _$db487255895df453075a6d49642ae6f1,
+            _$7324c86c22d4e1877cdb2210a22c0543,
           },
         ),
       )
