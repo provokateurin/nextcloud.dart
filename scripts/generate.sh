@@ -48,6 +48,11 @@ function generate_spec() {
   generate_spec "." "spreed"
 )
 (
+  cd external/nextcloud-deck
+  composer install
+  generate_spec "." "deck"
+)
+(
   cd external/nextcloud-drop_account
   composer install
   generate_spec "." "drop_account"

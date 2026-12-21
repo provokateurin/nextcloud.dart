@@ -209,6 +209,23 @@ final BuiltSet<OcmOcmDiscoveryHeaders_XNextcloudOcmProviders> _$ocmOcmDiscoveryH
   _$ocmOcmDiscoveryHeadersXNextcloudOcmProviders$true,
 ]);
 
+const DeckCapabilities_Deck_SupportsDoneColumn _$deckCapabilitiesDeckSupportsDoneColumn$true =
+    const DeckCapabilities_Deck_SupportsDoneColumn._('\$true');
+
+DeckCapabilities_Deck_SupportsDoneColumn _$valueOfDeckCapabilities_Deck_SupportsDoneColumn(String name) {
+  switch (name) {
+    case '\$true':
+      return _$deckCapabilitiesDeckSupportsDoneColumn$true;
+    default:
+      throw ArgumentError(name);
+  }
+}
+
+final BuiltSet<DeckCapabilities_Deck_SupportsDoneColumn> _$deckCapabilitiesDeckSupportsDoneColumnValues =
+    BuiltSet<DeckCapabilities_Deck_SupportsDoneColumn>(const <DeckCapabilities_Deck_SupportsDoneColumn>[
+  _$deckCapabilitiesDeckSupportsDoneColumn$true,
+]);
+
 const SpreedCapabilities_Config_Conversations_ListStyle _$spreedCapabilitiesConfigConversationsListStyleTwoLines =
     const SpreedCapabilities_Config_Conversations_ListStyle._('twoLines');
 const SpreedCapabilities_Config_Conversations_ListStyle _$spreedCapabilitiesConfigConversationsListStyleCompact =
@@ -872,6 +889,8 @@ Serializer<CommentsCapabilities_Files> _$commentsCapabilitiesFilesSerializer = _
 Serializer<CommentsCapabilities> _$commentsCapabilitiesSerializer = _$CommentsCapabilitiesSerializer();
 Serializer<DavCapabilities_Dav> _$davCapabilitiesDavSerializer = _$DavCapabilities_DavSerializer();
 Serializer<DavCapabilities> _$davCapabilitiesSerializer = _$DavCapabilitiesSerializer();
+Serializer<DeckCapabilities_Deck> _$deckCapabilitiesDeckSerializer = _$DeckCapabilities_DeckSerializer();
+Serializer<DeckCapabilities> _$deckCapabilitiesSerializer = _$DeckCapabilitiesSerializer();
 Serializer<DropAccountCapabilities_DropAccount_Delay> _$dropAccountCapabilitiesDropAccountDelaySerializer =
     _$DropAccountCapabilities_DropAccount_DelaySerializer();
 Serializer<DropAccountCapabilities_DropAccount> _$dropAccountCapabilitiesDropAccountSerializer =
@@ -4925,6 +4944,103 @@ class _$DavCapabilitiesSerializer implements StructuredSerializer<DavCapabilitie
         case 'dav':
           result.dav.replace(serializers.deserialize(value, specifiedType: const FullType(DavCapabilities_Dav))!
               as DavCapabilities_Dav);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$DeckCapabilities_DeckSerializer implements StructuredSerializer<DeckCapabilities_Deck> {
+  @override
+  final Iterable<Type> types = const [DeckCapabilities_Deck, _$DeckCapabilities_Deck];
+  @override
+  final String wireName = 'DeckCapabilities_Deck';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers, DeckCapabilities_Deck object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'version',
+      serializers.serialize(object.version, specifiedType: const FullType(String)),
+      'canCreateBoards',
+      serializers.serialize(object.canCreateBoards, specifiedType: const FullType(bool)),
+      'supportsDoneColumn',
+      serializers.serialize(object.supportsDoneColumn,
+          specifiedType: const FullType(DeckCapabilities_Deck_SupportsDoneColumn)),
+      'apiVersions',
+      serializers.serialize(object.apiVersions,
+          specifiedType: const FullType(BuiltList, const [const FullType(String)])),
+    ];
+
+    return result;
+  }
+
+  @override
+  DeckCapabilities_Deck deserialize(Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = DeckCapabilities_DeckBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'version':
+          result.version = serializers.deserialize(value, specifiedType: const FullType(String))! as String;
+          break;
+        case 'canCreateBoards':
+          result.canCreateBoards = serializers.deserialize(value, specifiedType: const FullType(bool))! as bool;
+          break;
+        case 'supportsDoneColumn':
+          result.supportsDoneColumn =
+              serializers.deserialize(value, specifiedType: const FullType(DeckCapabilities_Deck_SupportsDoneColumn))!
+                  as DeckCapabilities_Deck_SupportsDoneColumn;
+          break;
+        case 'apiVersions':
+          result.apiVersions.replace(serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, const [const FullType(String)]))! as BuiltList<Object?>);
+          break;
+      }
+    }
+
+    return result.build();
+  }
+}
+
+class _$DeckCapabilitiesSerializer implements StructuredSerializer<DeckCapabilities> {
+  @override
+  final Iterable<Type> types = const [DeckCapabilities, _$DeckCapabilities];
+  @override
+  final String wireName = 'DeckCapabilities';
+
+  @override
+  Iterable<Object?> serialize(Serializers serializers, DeckCapabilities object,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = <Object?>[
+      'deck',
+      serializers.serialize(object.deck, specifiedType: const FullType(DeckCapabilities_Deck)),
+    ];
+
+    return result;
+  }
+
+  @override
+  DeckCapabilities deserialize(Serializers serializers, Iterable<Object?> serialized,
+      {FullType specifiedType = FullType.unspecified}) {
+    final result = DeckCapabilitiesBuilder();
+
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current! as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'deck':
+          result.deck.replace(serializers.deserialize(value, specifiedType: const FullType(DeckCapabilities_Deck))!
+              as DeckCapabilities_Deck);
           break;
       }
     }
@@ -25927,6 +26043,256 @@ class DavCapabilitiesBuilder
         dav.build();
       } catch (e) {
         throw BuiltValueNestedFieldError(r'DavCapabilities', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+abstract mixin class $DeckCapabilities_DeckInterfaceBuilder {
+  void replace($DeckCapabilities_DeckInterface other);
+  void update(void Function($DeckCapabilities_DeckInterfaceBuilder) updates);
+  String? get version;
+  set version(String? version);
+
+  bool? get canCreateBoards;
+  set canCreateBoards(bool? canCreateBoards);
+
+  DeckCapabilities_Deck_SupportsDoneColumn? get supportsDoneColumn;
+  set supportsDoneColumn(DeckCapabilities_Deck_SupportsDoneColumn? supportsDoneColumn);
+
+  ListBuilder<String> get apiVersions;
+  set apiVersions(ListBuilder<String>? apiVersions);
+}
+
+class _$DeckCapabilities_Deck extends DeckCapabilities_Deck {
+  @override
+  final String version;
+  @override
+  final bool canCreateBoards;
+  @override
+  final DeckCapabilities_Deck_SupportsDoneColumn supportsDoneColumn;
+  @override
+  final BuiltList<String> apiVersions;
+
+  factory _$DeckCapabilities_Deck([void Function(DeckCapabilities_DeckBuilder)? updates]) =>
+      (DeckCapabilities_DeckBuilder()..update(updates))._build();
+
+  _$DeckCapabilities_Deck._(
+      {required this.version,
+      required this.canCreateBoards,
+      required this.supportsDoneColumn,
+      required this.apiVersions})
+      : super._();
+  @override
+  DeckCapabilities_Deck rebuild(void Function(DeckCapabilities_DeckBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  DeckCapabilities_DeckBuilder toBuilder() => DeckCapabilities_DeckBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is DeckCapabilities_Deck &&
+        version == other.version &&
+        canCreateBoards == other.canCreateBoards &&
+        supportsDoneColumn == other.supportsDoneColumn &&
+        apiVersions == other.apiVersions;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, version.hashCode);
+    _$hash = $jc(_$hash, canCreateBoards.hashCode);
+    _$hash = $jc(_$hash, supportsDoneColumn.hashCode);
+    _$hash = $jc(_$hash, apiVersions.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'DeckCapabilities_Deck')
+          ..add('version', version)
+          ..add('canCreateBoards', canCreateBoards)
+          ..add('supportsDoneColumn', supportsDoneColumn)
+          ..add('apiVersions', apiVersions))
+        .toString();
+  }
+}
+
+class DeckCapabilities_DeckBuilder
+    implements Builder<DeckCapabilities_Deck, DeckCapabilities_DeckBuilder>, $DeckCapabilities_DeckInterfaceBuilder {
+  _$DeckCapabilities_Deck? _$v;
+
+  String? _version;
+  String? get version => _$this._version;
+  set version(covariant String? version) => _$this._version = version;
+
+  bool? _canCreateBoards;
+  bool? get canCreateBoards => _$this._canCreateBoards;
+  set canCreateBoards(covariant bool? canCreateBoards) => _$this._canCreateBoards = canCreateBoards;
+
+  DeckCapabilities_Deck_SupportsDoneColumn? _supportsDoneColumn;
+  DeckCapabilities_Deck_SupportsDoneColumn? get supportsDoneColumn => _$this._supportsDoneColumn;
+  set supportsDoneColumn(covariant DeckCapabilities_Deck_SupportsDoneColumn? supportsDoneColumn) =>
+      _$this._supportsDoneColumn = supportsDoneColumn;
+
+  ListBuilder<String>? _apiVersions;
+  ListBuilder<String> get apiVersions => _$this._apiVersions ??= ListBuilder<String>();
+  set apiVersions(covariant ListBuilder<String>? apiVersions) => _$this._apiVersions = apiVersions;
+
+  DeckCapabilities_DeckBuilder() {
+    DeckCapabilities_Deck._defaults(this);
+  }
+
+  DeckCapabilities_DeckBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _version = $v.version;
+      _canCreateBoards = $v.canCreateBoards;
+      _supportsDoneColumn = $v.supportsDoneColumn;
+      _apiVersions = $v.apiVersions.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(covariant DeckCapabilities_Deck other) {
+    _$v = other as _$DeckCapabilities_Deck;
+  }
+
+  @override
+  void update(void Function(DeckCapabilities_DeckBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  DeckCapabilities_Deck build() => _build();
+
+  _$DeckCapabilities_Deck _build() {
+    DeckCapabilities_Deck._validate(this);
+    _$DeckCapabilities_Deck _$result;
+    try {
+      _$result = _$v ??
+          _$DeckCapabilities_Deck._(
+            version: BuiltValueNullFieldError.checkNotNull(version, r'DeckCapabilities_Deck', 'version'),
+            canCreateBoards:
+                BuiltValueNullFieldError.checkNotNull(canCreateBoards, r'DeckCapabilities_Deck', 'canCreateBoards'),
+            supportsDoneColumn: BuiltValueNullFieldError.checkNotNull(
+                supportsDoneColumn, r'DeckCapabilities_Deck', 'supportsDoneColumn'),
+            apiVersions: apiVersions.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'apiVersions';
+        apiVersions.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(r'DeckCapabilities_Deck', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
+abstract mixin class $DeckCapabilitiesInterfaceBuilder {
+  void replace($DeckCapabilitiesInterface other);
+  void update(void Function($DeckCapabilitiesInterfaceBuilder) updates);
+  DeckCapabilities_DeckBuilder get deck;
+  set deck(DeckCapabilities_DeckBuilder? deck);
+}
+
+class _$DeckCapabilities extends DeckCapabilities {
+  @override
+  final DeckCapabilities_Deck deck;
+
+  factory _$DeckCapabilities([void Function(DeckCapabilitiesBuilder)? updates]) =>
+      (DeckCapabilitiesBuilder()..update(updates))._build();
+
+  _$DeckCapabilities._({required this.deck}) : super._();
+  @override
+  DeckCapabilities rebuild(void Function(DeckCapabilitiesBuilder) updates) => (toBuilder()..update(updates)).build();
+
+  @override
+  DeckCapabilitiesBuilder toBuilder() => DeckCapabilitiesBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is DeckCapabilities && deck == other.deck;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, deck.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'DeckCapabilities')..add('deck', deck)).toString();
+  }
+}
+
+class DeckCapabilitiesBuilder
+    implements Builder<DeckCapabilities, DeckCapabilitiesBuilder>, $DeckCapabilitiesInterfaceBuilder {
+  _$DeckCapabilities? _$v;
+
+  DeckCapabilities_DeckBuilder? _deck;
+  DeckCapabilities_DeckBuilder get deck => _$this._deck ??= DeckCapabilities_DeckBuilder();
+  set deck(covariant DeckCapabilities_DeckBuilder? deck) => _$this._deck = deck;
+
+  DeckCapabilitiesBuilder() {
+    DeckCapabilities._defaults(this);
+  }
+
+  DeckCapabilitiesBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _deck = $v.deck.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(covariant DeckCapabilities other) {
+    _$v = other as _$DeckCapabilities;
+  }
+
+  @override
+  void update(void Function(DeckCapabilitiesBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  DeckCapabilities build() => _build();
+
+  _$DeckCapabilities _build() {
+    DeckCapabilities._validate(this);
+    _$DeckCapabilities _$result;
+    try {
+      _$result = _$v ??
+          _$DeckCapabilities._(
+            deck: deck.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'deck';
+        deck.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(r'DeckCapabilities', _$failedField, e.toString());
       }
       rethrow;
     }

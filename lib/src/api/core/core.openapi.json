@@ -1299,6 +1299,43 @@
                     }
                 }
             },
+            "DeckCapabilities": {
+                "type": "object",
+                "required": [
+                    "deck"
+                ],
+                "properties": {
+                    "deck": {
+                        "type": "object",
+                        "required": [
+                            "version",
+                            "canCreateBoards",
+                            "supportsDoneColumn",
+                            "apiVersions"
+                        ],
+                        "properties": {
+                            "version": {
+                                "type": "string"
+                            },
+                            "canCreateBoards": {
+                                "type": "boolean"
+                            },
+                            "supportsDoneColumn": {
+                                "type": "boolean",
+                                "enum": [
+                                    true
+                                ]
+                            },
+                            "apiVersions": {
+                                "type": "array",
+                                "items": {
+                                    "type": "string"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
             "DropAccountCapabilities": {
                 "type": "object",
                 "required": [
@@ -4540,6 +4577,9 @@
                                                                 },
                                                                 {
                                                                     "$ref": "#/components/schemas/DavCapabilities"
+                                                                },
+                                                                {
+                                                                    "$ref": "#/components/schemas/DeckCapabilities"
                                                                 },
                                                                 {
                                                                     "$ref": "#/components/schemas/DropAccountCapabilities"
