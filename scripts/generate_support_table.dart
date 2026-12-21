@@ -6,6 +6,7 @@ import 'package:version/version.dart';
 final labels = <String, String>{
   'server': '[Server](https://github.com/nextcloud/server) (2)',
   'cookbook': '[Cookbook app](https://github.com/nextcloud/cookbook)',
+  'deck': '[Deck app](https://github.com/nextcloud/deck)',
   'drop_account': '[User account deletion app](https://framagit.org/framasoft/nextcloud/drop_account)',
   'news': '[News app](https://github.com/nextcloud/news)',
   'notes': '[Notes app](https://github.com/nextcloud/notes)',

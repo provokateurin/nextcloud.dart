@@ -4,6 +4,7 @@
 
 // ignore_for_file: camel_case_extensions, camel_case_types, cascade_invocations
 // ignore_for_file: discarded_futures
+// ignore_for_file: no_leading_underscores_for_library_prefixes
 // ignore_for_file: no_leading_underscores_for_local_identifiers
 // ignore_for_file: non_constant_identifier_names, public_member_api_docs
 // ignore_for_file: unreachable_switch_case
@@ -14,7 +15,7 @@
 ///
 /// Use of this source code is governed by a agpl license.
 /// It can be obtained at `https://spdx.org/licenses/AGPL-3.0-only.html`.
-library; // ignore_for_file: no_leading_underscores_for_library_prefixes
+library;
 
 import 'dart:convert';
 import 'dart:typed_data';
@@ -12377,6 +12378,179 @@ abstract class DavCapabilities implements $DavCapabilitiesInterface, Built<DavCa
   }
 }
 
+class DeckCapabilities_Deck_SupportsDoneColumn extends EnumClass {
+  const DeckCapabilities_Deck_SupportsDoneColumn._(super.name);
+
+  /// `true`
+  @BuiltValueEnumConst(wireName: 'true')
+  static const DeckCapabilities_Deck_SupportsDoneColumn $true = _$deckCapabilitiesDeckSupportsDoneColumn$true;
+
+  /// Returns a set with all values this enum contains.
+  // coverage:ignore-start
+  static BuiltSet<DeckCapabilities_Deck_SupportsDoneColumn> get values =>
+      _$deckCapabilitiesDeckSupportsDoneColumnValues;
+  // coverage:ignore-end
+
+  /// Returns the enum value associated to the [name].
+  static DeckCapabilities_Deck_SupportsDoneColumn valueOf(String name) =>
+      _$valueOfDeckCapabilities_Deck_SupportsDoneColumn(name);
+
+  /// Returns the serialized value of this enum value.
+  bool get value => _$jsonSerializers.serializeWith(serializer, this)! as bool;
+
+  /// Serializer for DeckCapabilities_Deck_SupportsDoneColumn.
+  @BuiltValueSerializer(custom: true)
+  static Serializer<DeckCapabilities_Deck_SupportsDoneColumn> get serializer =>
+      const _$DeckCapabilities_Deck_SupportsDoneColumnSerializer();
+}
+
+class _$DeckCapabilities_Deck_SupportsDoneColumnSerializer
+    implements PrimitiveSerializer<DeckCapabilities_Deck_SupportsDoneColumn> {
+  const _$DeckCapabilities_Deck_SupportsDoneColumnSerializer();
+
+  static const Map<DeckCapabilities_Deck_SupportsDoneColumn, Object> _toWire =
+      <DeckCapabilities_Deck_SupportsDoneColumn, Object>{DeckCapabilities_Deck_SupportsDoneColumn.$true: true};
+
+  static const Map<Object, DeckCapabilities_Deck_SupportsDoneColumn> _fromWire =
+      <Object, DeckCapabilities_Deck_SupportsDoneColumn>{true: DeckCapabilities_Deck_SupportsDoneColumn.$true};
+
+  @override
+  Iterable<Type> get types => const [DeckCapabilities_Deck_SupportsDoneColumn];
+
+  @override
+  String get wireName => 'DeckCapabilities_Deck_SupportsDoneColumn';
+
+  @override
+  Object serialize(
+    Serializers serializers,
+    DeckCapabilities_Deck_SupportsDoneColumn object, {
+    FullType specifiedType = FullType.unspecified,
+  }) =>
+      _toWire[object]!;
+
+  @override
+  DeckCapabilities_Deck_SupportsDoneColumn deserialize(
+    Serializers serializers,
+    Object serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) =>
+      _fromWire[serialized]!;
+}
+
+@BuiltValue(instantiable: false)
+sealed class $DeckCapabilities_DeckInterface {
+  String get version;
+  bool get canCreateBoards;
+  DeckCapabilities_Deck_SupportsDoneColumn get supportsDoneColumn;
+  BuiltList<String> get apiVersions;
+
+  /// Rebuilds the instance.
+  ///
+  /// The result is the same as this instance but with [updates] applied.
+  /// [updates] is a function that takes a builder [$DeckCapabilities_DeckInterfaceBuilder].
+  $DeckCapabilities_DeckInterface rebuild(void Function($DeckCapabilities_DeckInterfaceBuilder) updates);
+
+  /// Converts the instance to a builder [$DeckCapabilities_DeckInterfaceBuilder].
+  $DeckCapabilities_DeckInterfaceBuilder toBuilder();
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults($DeckCapabilities_DeckInterfaceBuilder b) {}
+  @BuiltValueHook(finalizeBuilder: true)
+  static void _validate($DeckCapabilities_DeckInterfaceBuilder b) {}
+}
+
+abstract class DeckCapabilities_Deck
+    implements $DeckCapabilities_DeckInterface, Built<DeckCapabilities_Deck, DeckCapabilities_DeckBuilder> {
+  /// Creates a new DeckCapabilities_Deck object using the builder pattern.
+  factory DeckCapabilities_Deck([void Function(DeckCapabilities_DeckBuilder)? b]) = _$DeckCapabilities_Deck;
+
+  // coverage:ignore-start
+  const DeckCapabilities_Deck._();
+  // coverage:ignore-end
+
+  /// Creates a new object from the given [json] data.
+  ///
+  /// Use [toJson] to serialize it back into json.
+  // coverage:ignore-start
+  factory DeckCapabilities_Deck.fromJson(Map<String, dynamic> json) =>
+      _$jsonSerializers.deserializeWith(serializer, json)!;
+  // coverage:ignore-end
+
+  /// Parses this object into a json like map.
+  ///
+  /// Use the fromJson factory to revive it again.
+  // coverage:ignore-start
+  Map<String, dynamic> toJson() => _$jsonSerializers.serializeWith(serializer, this)! as Map<String, dynamic>;
+  // coverage:ignore-end
+
+  /// Serializer for DeckCapabilities_Deck.
+  static Serializer<DeckCapabilities_Deck> get serializer => _$deckCapabilitiesDeckSerializer;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults(DeckCapabilities_DeckBuilder b) {
+    $DeckCapabilities_DeckInterface._defaults(b);
+  }
+
+  @BuiltValueHook(finalizeBuilder: true)
+  static void _validate(DeckCapabilities_DeckBuilder b) {
+    $DeckCapabilities_DeckInterface._validate(b);
+  }
+}
+
+@BuiltValue(instantiable: false)
+sealed class $DeckCapabilitiesInterface {
+  DeckCapabilities_Deck get deck;
+
+  /// Rebuilds the instance.
+  ///
+  /// The result is the same as this instance but with [updates] applied.
+  /// [updates] is a function that takes a builder [$DeckCapabilitiesInterfaceBuilder].
+  $DeckCapabilitiesInterface rebuild(void Function($DeckCapabilitiesInterfaceBuilder) updates);
+
+  /// Converts the instance to a builder [$DeckCapabilitiesInterfaceBuilder].
+  $DeckCapabilitiesInterfaceBuilder toBuilder();
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults($DeckCapabilitiesInterfaceBuilder b) {}
+  @BuiltValueHook(finalizeBuilder: true)
+  static void _validate($DeckCapabilitiesInterfaceBuilder b) {}
+}
+
+abstract class DeckCapabilities
+    implements $DeckCapabilitiesInterface, Built<DeckCapabilities, DeckCapabilitiesBuilder> {
+  /// Creates a new DeckCapabilities object using the builder pattern.
+  factory DeckCapabilities([void Function(DeckCapabilitiesBuilder)? b]) = _$DeckCapabilities;
+
+  // coverage:ignore-start
+  const DeckCapabilities._();
+  // coverage:ignore-end
+
+  /// Creates a new object from the given [json] data.
+  ///
+  /// Use [toJson] to serialize it back into json.
+  // coverage:ignore-start
+  factory DeckCapabilities.fromJson(Map<String, dynamic> json) => _$jsonSerializers.deserializeWith(serializer, json)!;
+  // coverage:ignore-end
+
+  /// Parses this object into a json like map.
+  ///
+  /// Use the fromJson factory to revive it again.
+  // coverage:ignore-start
+  Map<String, dynamic> toJson() => _$jsonSerializers.serializeWith(serializer, this)! as Map<String, dynamic>;
+  // coverage:ignore-end
+
+  /// Serializer for DeckCapabilities.
+  static Serializer<DeckCapabilities> get serializer => _$deckCapabilitiesSerializer;
+
+  @BuiltValueHook(initializeBuilder: true)
+  static void _defaults(DeckCapabilitiesBuilder b) {
+    $DeckCapabilitiesInterface._defaults(b);
+  }
+
+  @BuiltValueHook(finalizeBuilder: true)
+  static void _validate(DeckCapabilitiesBuilder b) {
+    $DeckCapabilitiesInterface._validate(b);
+  }
+}
+
 @BuiltValue(instantiable: false)
 sealed class $DropAccountCapabilities_DropAccount_DelayInterface {
   bool get enabled;
@@ -16826,6 +17000,7 @@ typedef OcsGetCapabilitiesResponseApplicationJson_Ocs_Data_Capabilities = ({
   CoreCapabilities? coreCapabilities,
   CorePublicCapabilities? corePublicCapabilities,
   DavCapabilities? davCapabilities,
+  DeckCapabilities? deckCapabilities,
   DropAccountCapabilities? dropAccountCapabilities,
   FilesCapabilities? filesCapabilities,
   FilesSharingCapabilities? filesSharingCapabilities,
@@ -28861,13 +29036,13 @@ extension $OcsGetCapabilitiesResponseApplicationJson_Ocs_Data_CapabilitiesExtens
   /// Serializer for OcsGetCapabilitiesResponseApplicationJson_Ocs_Data_Capabilities.
   @BuiltValueSerializer(custom: true)
   static Serializer<OcsGetCapabilitiesResponseApplicationJson_Ocs_Data_Capabilities> get serializer =>
-      $d133a6ea76c2cb6bb2f7f6f4c3fdf958Extension._serializer;
+      $1f37764ffcb5a93955cf9ac5b4963553Extension._serializer;
 
   /// Creates a new object from the given [json] data.
   ///
   /// Use `toJson` to serialize it back into json.
   static OcsGetCapabilitiesResponseApplicationJson_Ocs_Data_Capabilities fromJson(Object? json) =>
-      $d133a6ea76c2cb6bb2f7f6f4c3fdf958Extension._fromJson(json);
+      $1f37764ffcb5a93955cf9ac5b4963553Extension._fromJson(json);
 }
 
 /// Serialization extension for `TaskProcessingTaskType_InputShapeDefaults`.
@@ -29013,11 +29188,12 @@ class _$87e48e5649cd72b4d2947aaaea13ccd8Serializer implements PrimitiveSerialize
   }
 }
 
-typedef _$d133a6ea76c2cb6bb2f7f6f4c3fdf958 = ({
+typedef _$1f37764ffcb5a93955cf9ac5b4963553 = ({
   CommentsCapabilities? commentsCapabilities,
   CoreCapabilities? coreCapabilities,
   CorePublicCapabilities? corePublicCapabilities,
   DavCapabilities? davCapabilities,
+  DeckCapabilities? deckCapabilities,
   DropAccountCapabilities? dropAccountCapabilities,
   FilesCapabilities? filesCapabilities,
   FilesSharingCapabilities? filesSharingCapabilities,
@@ -29040,12 +29216,13 @@ typedef _$d133a6ea76c2cb6bb2f7f6f4c3fdf958 = ({
 
 /// @nodoc
 // ignore: library_private_types_in_public_api
-extension $d133a6ea76c2cb6bb2f7f6f4c3fdf958Extension on _$d133a6ea76c2cb6bb2f7f6f4c3fdf958 {
+extension $1f37764ffcb5a93955cf9ac5b4963553Extension on _$1f37764ffcb5a93955cf9ac5b4963553 {
   List<dynamic> get _values => [
         commentsCapabilities,
         coreCapabilities,
         corePublicCapabilities,
         davCapabilities,
+        deckCapabilities,
         dropAccountCapabilities,
         filesCapabilities,
         filesSharingCapabilities,
@@ -29071,6 +29248,7 @@ extension $d133a6ea76c2cb6bb2f7f6f4c3fdf958Extension on _$d133a6ea76c2cb6bb2f7f6
         'coreCapabilities',
         'corePublicCapabilities',
         'davCapabilities',
+        'deckCapabilities',
         'dropAccountCapabilities',
         'filesCapabilities',
         'filesSharingCapabilities',
@@ -29097,10 +29275,10 @@ extension $d133a6ea76c2cb6bb2f7f6f4c3fdf958Extension on _$d133a6ea76c2cb6bb2f7f6
   /// {@macro Dynamite.validateAnyOf}
   void validateAnyOf() => _i5.validateAnyOf(_values, _names);
 
-  static Serializer<_$d133a6ea76c2cb6bb2f7f6f4c3fdf958> get _serializer =>
-      const _$d133a6ea76c2cb6bb2f7f6f4c3fdf958Serializer();
+  static Serializer<_$1f37764ffcb5a93955cf9ac5b4963553> get _serializer =>
+      const _$1f37764ffcb5a93955cf9ac5b4963553Serializer();
 
-  static _$d133a6ea76c2cb6bb2f7f6f4c3fdf958 _fromJson(Object? json) =>
+  static _$1f37764ffcb5a93955cf9ac5b4963553 _fromJson(Object? json) =>
       _$jsonSerializers.deserializeWith(_serializer, json)!;
 
   /// Parses this object into a json like map.
@@ -29109,19 +29287,19 @@ extension $d133a6ea76c2cb6bb2f7f6f4c3fdf958Extension on _$d133a6ea76c2cb6bb2f7f6
   Object? toJson() => _$jsonSerializers.serializeWith(_serializer, this);
 }
 
-class _$d133a6ea76c2cb6bb2f7f6f4c3fdf958Serializer implements PrimitiveSerializer<_$d133a6ea76c2cb6bb2f7f6f4c3fdf958> {
-  const _$d133a6ea76c2cb6bb2f7f6f4c3fdf958Serializer();
+class _$1f37764ffcb5a93955cf9ac5b4963553Serializer implements PrimitiveSerializer<_$1f37764ffcb5a93955cf9ac5b4963553> {
+  const _$1f37764ffcb5a93955cf9ac5b4963553Serializer();
 
   @override
-  Iterable<Type> get types => const [_$d133a6ea76c2cb6bb2f7f6f4c3fdf958];
+  Iterable<Type> get types => const [_$1f37764ffcb5a93955cf9ac5b4963553];
 
   @override
-  String get wireName => r'_$d133a6ea76c2cb6bb2f7f6f4c3fdf958';
+  String get wireName => r'_$1f37764ffcb5a93955cf9ac5b4963553';
 
   @override
   Object serialize(
     Serializers serializers,
-    _$d133a6ea76c2cb6bb2f7f6f4c3fdf958 object, {
+    _$1f37764ffcb5a93955cf9ac5b4963553 object, {
     FullType specifiedType = FullType.unspecified,
   }) {
     dynamic value;
@@ -29140,6 +29318,10 @@ class _$d133a6ea76c2cb6bb2f7f6f4c3fdf958Serializer implements PrimitiveSerialize
     value = object.davCapabilities;
     if (value != null) {
       return serializers.serialize(value, specifiedType: const FullType(DavCapabilities))!;
+    }
+    value = object.deckCapabilities;
+    if (value != null) {
+      return serializers.serialize(value, specifiedType: const FullType(DeckCapabilities))!;
     }
     value = object.dropAccountCapabilities;
     if (value != null) {
@@ -29218,7 +29400,7 @@ class _$d133a6ea76c2cb6bb2f7f6f4c3fdf958Serializer implements PrimitiveSerialize
   }
 
   @override
-  _$d133a6ea76c2cb6bb2f7f6f4c3fdf958 deserialize(
+  _$1f37764ffcb5a93955cf9ac5b4963553 deserialize(
     Serializers serializers,
     Object data, {
     FullType specifiedType = FullType.unspecified,
@@ -29242,6 +29424,11 @@ class _$d133a6ea76c2cb6bb2f7f6f4c3fdf958Serializer implements PrimitiveSerialize
     try {
       davCapabilities =
           serializers.deserialize(data, specifiedType: const FullType(DavCapabilities))! as DavCapabilities;
+    } catch (_) {}
+    DeckCapabilities? deckCapabilities;
+    try {
+      deckCapabilities =
+          serializers.deserialize(data, specifiedType: const FullType(DeckCapabilities))! as DeckCapabilities;
     } catch (_) {}
     DropAccountCapabilities? dropAccountCapabilities;
     try {
@@ -29354,6 +29541,7 @@ class _$d133a6ea76c2cb6bb2f7f6f4c3fdf958Serializer implements PrimitiveSerialize
       coreCapabilities: coreCapabilities,
       corePublicCapabilities: corePublicCapabilities,
       davCapabilities: davCapabilities,
+      deckCapabilities: deckCapabilities,
       dropAccountCapabilities: dropAccountCapabilities,
       filesCapabilities: filesCapabilities,
       filesSharingCapabilities: filesSharingCapabilities,
@@ -29968,6 +30156,11 @@ final Serializers _$serializers = (Serializers().toBuilder()
       ..add(DavCapabilities.serializer)
       ..addBuilderFactory(const FullType(DavCapabilities_Dav), DavCapabilities_DavBuilder.new)
       ..add(DavCapabilities_Dav.serializer)
+      ..addBuilderFactory(const FullType(DeckCapabilities), DeckCapabilitiesBuilder.new)
+      ..add(DeckCapabilities.serializer)
+      ..addBuilderFactory(const FullType(DeckCapabilities_Deck), DeckCapabilities_DeckBuilder.new)
+      ..add(DeckCapabilities_Deck.serializer)
+      ..add(DeckCapabilities_Deck_SupportsDoneColumn.serializer)
       ..addBuilderFactory(const FullType(DropAccountCapabilities), DropAccountCapabilitiesBuilder.new)
       ..add(DropAccountCapabilities.serializer)
       ..addBuilderFactory(
@@ -30248,7 +30441,7 @@ final Serializers _$serializers = (Serializers().toBuilder()
       ..add(NotesCapabilities.serializer)
       ..addBuilderFactory(const FullType(NotesCapabilities_Notes), NotesCapabilities_NotesBuilder.new)
       ..add(NotesCapabilities_Notes.serializer)
-      ..add($d133a6ea76c2cb6bb2f7f6f4c3fdf958Extension._serializer)
+      ..add($1f37764ffcb5a93955cf9ac5b4963553Extension._serializer)
       ..add(PreviewGetPreviewA.serializer)
       ..add(PreviewGetPreviewForceIcon.serializer)
       ..add(PreviewGetPreviewMode.serializer)
@@ -31154,7 +31347,7 @@ final Serializers _$jsonSerializers = (_$serializers.toBuilder()
         _i8.StandardJsonPlugin(
           typesToLeaveAsList: const {
             _$87e48e5649cd72b4d2947aaaea13ccd8,
-            _$d133a6ea76c2cb6bb2f7f6f4c3fdf958,
+            _$1f37764ffcb5a93955cf9ac5b4963553,
             _$b6d67dc2a96424d2f407f8e51557f3de,
             _$17b504aaa197cb55522acb1f128f183a,
             _$b2c4857c0136baea42828d89c87c757d,

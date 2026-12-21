@@ -38,3 +38,7 @@
 	path = external/nextcloud-terms_of_service
 	url = https://github.com/nextcloud/terms_of_service.git
 	branch = v4.6.1
+[submodule "external/nextcloud-deck"]
+	path = external/nextcloud-deck
+	url = https://github.com/JamesonRGrieve/nextcloud-deck.git
+	branch = feat/openapi

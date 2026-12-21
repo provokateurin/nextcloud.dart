@@ -21,6 +21,8 @@ targets:
             - 'Map<String, dynamic> toJson\(\) => _\$jsonSerializers\.serializeWith\(serializer, this\)! as Map<String, dynamic>;'
             - 'static BuiltSet<.*> get values => _\$.*Values;'
           overrides:
+            lib/src/api/deck/deck.openapi.json:
+              experimental: true
             lib/src/api/news/news.openapi.json:
               experimental: true
             lib/src/api/notes/notes.openapi.json:
